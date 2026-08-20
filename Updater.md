@@ -13,7 +13,7 @@ minecraft:bundle_contents<br>
 minecraft:charged_projectiles<br>
 </details>
 
-This can be modified with Arguments.
+This can be modified with [Arguments](https://github.com/lead-is-toxic/Thallium/wiki/Updater#arguments).
 
 # Basic Definition
 

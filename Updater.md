@@ -13,7 +13,7 @@ minecraft:bundle_contents<br>
 minecraft:charged_projectiles<br>
 </details>
 
-This can be modified with ARGs.
+This can be modified with Arguments.
 
 # Basic Definition
 
@@ -91,12 +91,11 @@ More default preserved components can easily be added by hooking to a function t
 function thallium:technical/updater/preserve_components {"value":"minecraft:custom_data.foo.bar"}
 ```
 
-## ARGs
+## Arguments
 
 Preserved components can be more finely controlled per-item with arguments, added to the output item itself with custom data.
 
-
-### Example of an updater loot table only containing the Thallium Ingot, with example Arguments
+### Example of an updater loot table only containing the Thallium Ingot, with example arguments
 <details>
 <summary>Expand</summary>
 

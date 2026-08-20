@@ -15,7 +15,9 @@ minecraft:charged_projectiles<br>
 
 This can be modified with ARGs.
 
-# Function Tag
+# Basic Definition
+
+## Function Tag
 
 Updater functionality is controlled by a loot table, run by a function tag.
 
@@ -24,7 +26,7 @@ Updater functionality is controlled by a loot table, run by a function tag.
 loot replace entity @s contents loot thallium:updater
 ```
 
-# Loot Table
+## Loot Table
 
 This loot table should output depending on the item in the `contents` slot of the entity running it, taking the count from that entity's `thallium.dummy` score.
 

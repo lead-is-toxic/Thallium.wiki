@@ -1,1 +1,1 @@
-penis
+Thallium is a kitchen sink datapack library, that adds everything from simple reusable code, to an in-depth item updater!

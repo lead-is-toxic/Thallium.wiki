@@ -1,10 +1,9 @@
 Thallium's Updater is a powerful tool for updating the player's items.
 
-It runs whenever the player relogs or runs `/trigger tl.update`, sorts through every slot in the player's inventory, allowing to check for item predicates (most of the time, a custom data id), replacing that slot with a given loot table.
-
+It runs whenever the player relogs or runs `/trigger tl.update`, sorts through every slot in the player's inventory, allowing to check for item predicates (most of the time, a custom data id), replacing that slot with a given item.
 <details>
 <summary>It then takes the old components from that slot and re-adds them, the components chosen mostly being defined by a default list. (Dropdown)</summary>
-
+<br>
 minecraft:enchantments<br>
 minecraft:stored_enchantments<br>
 minecraft:damage<br>
@@ -14,4 +13,80 @@ minecraft:bundle_contents<br>
 minecraft:charged_projectiles<br>
 </details>
 
-This behaviour can be modified with ARGs.
+This can be modified with ARGs.
+
+# Function Tag
+
+Updater functionality is controlled by a loot table, run by a function tag.
+
+### Contents of function in `#thallium:updater/main.json`
+```
+loot replace entity @s contents loot thallium:updater
+```
+
+# Loot Table
+
+This loot table should output depending on the item in the `contents` slot of the entity running it, taking the count from that entity's `thallium.dummy` score.
+
+<details>
+<summary>Example of an updater loot table only containing the Trinket Pouch</summary>
+
+```
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "thallium:items/trinket_pouch",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:score",
+                "target": "this",
+                "score": "thallium.dummy"
+              }
+            }
+          ],
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "slots": {
+                "contents": {
+                  "predicates": {
+                    "minecraft:custom_data": {
+                      "thallium": {
+                        "id": "trinket_pouch"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}
+```
+</details>
+
+More entries can be added to support more items, and that is everything required for basic updater functionality.
+
+# Extra Definition
+
+## More Universal Preserved Components
+
+More default preserved components can easily be added by hooking to a function tag.
+
+### Contents of function in `#thallium:updater/preserve_components.json`
+```
+function thallium:technical/updater/preserve_components {"value":"minecraft:custom_data.foo.bar"}
+```
+
+
+
